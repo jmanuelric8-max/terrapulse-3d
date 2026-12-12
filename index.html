@@ -1,0 +1,119 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>TerraPulse 3D — Live Earth Telemetry &amp; Space Weather</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@500;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="./css/styles.css" />
+
+  <script type="importmap">
+  {
+    "imports": {
+      "three": "https://cdn.jsdelivr.net/npm/three@0.186.1/build/three.module.js",
+      "three/addons/": "https://cdn.jsdelivr.net/npm/three@0.186.1/examples/jsm/"
+    }
+  }
+  </script>
+</head>
+<body>
+  <canvas id="earth-canvas" aria-label="Planeta Tierra 3D en tiempo real"></canvas>
+
+  <!-- Capa HUD con Grid de 3 filas para evitar cualquier superposición -->
+  <div class="hud-layout">
+    <!-- Fila 1: HUD Superior -->
+    <header class="hud-top">
+      <div class="hud-card brand">
+        <span class="live-dot" aria-hidden="true"></span>
+        <div>
+          <h1>TERRAPULSE 3D</h1>
+          <p>Planeta Tierra en Vivo · USGS, ISS, NOAA Kp &amp; Open-Meteo</p>
+        </div>
+      </div>
+
+      <div class="hud-card telemetry">
+        <div class="metric">
+          <span>Sismos (M2.5+)</span>
+          <strong id="stat-quakes">—</strong>
+        </div>
+        <div class="metric">
+          <span>Velocidad ISS</span>
+          <strong id="stat-iss-speed">—</strong>
+        </div>
+        <div class="metric">
+          <span>Altitud ISS</span>
+          <strong id="stat-iss-alt">—</strong>
+        </div>
+        <div class="metric">
+          <span>Clima Solar (Kp)</span>
+          <strong id="stat-kp">—</strong>
+        </div>
+        <div class="metric">
+          <span>Hora UTC</span>
+          <strong id="stat-utc">—</strong>
+        </div>
+      </div>
+    </header>
+
+    <!-- Fila 2: Paneles laterales sin chocar con la cabecera -->
+    <div class="hud-middle">
+      <aside class="hud-card feed-panel" aria-label="Eventos globales en vivo">
+        <div class="iss-box">
+          <div class="iss-top">
+            <strong>🛰 Estación Espacial (ISS)</strong>
+            <span id="iss-vis" class="mini-pill">—</span>
+          </div>
+          <p id="iss-coords" class="mono-sub">Localizando órbita...</p>
+          <button id="btn-follow-iss" class="hud-btn primary full" type="button">Volar hacia la ISS</button>
+        </div>
+
+        <div class="quakes-head">
+          <strong>🌋 Sismos Reales Recientes</strong>
+          <span class="mono-sub">USGS Live</span>
+        </div>
+        <ul id="quake-list" class="quake-list">
+          <li class="mono-sub">Consultando red sísmica global...</li>
+        </ul>
+      </aside>
+
+      <aside id="inspector-card" class="hud-card inspector hidden" aria-live="polite">
+        <div class="insp-head">
+          <div>
+            <span id="insp-badge" class="mini-pill">PUNTO EN TIERRA</span>
+            <h2 id="insp-title">Ubicación</h2>
+          </div>
+          <button id="btn-close-insp" class="close-btn" type="button" aria-label="Cerrar">&times;</button>
+        </div>
+        <p id="insp-sub" class="mono-sub">Lat / Lon</p>
+        <div id="insp-body" class="insp-body"></div>
+      </aside>
+    </div>
+
+    <!-- Fila 3: Dock Inferior -->
+    <footer class="hud-card hud-dock">
+      <div class="dock-controls">
+        <div class="layers-group">
+          <button id="btn-layer-quakes" class="hud-btn active" type="button">Sismos</button>
+          <button id="btn-layer-iss" class="hud-btn active" type="button">ISS</button>
+          <button id="btn-layer-aurora" class="hud-btn active" type="button">Auroras</button>
+        </div>
+
+        <div class="solar-group">
+          <label for="solar-slider">Sol <strong id="solar-label">En vivo</strong></label>
+          <input id="solar-slider" type="range" min="0" max="24" step="0.1" value="12" />
+          <button id="btn-solar-play" class="hud-btn" type="button">Simular 24h</button>
+          <button id="btn-solar-live" class="hud-btn primary" type="button">Hora Real</button>
+        </div>
+      </div>
+
+      <span id="status-msg" class="status-msg">
+        Haz clic en cualquier punto del globo para consultar clima en vivo o usa el deslizador solar para ver la noche recorrer la Tierra
+      </span>
+    </footer>
+  </div>
+
+  <script type="module" src="./js/app.js"></script>
+</body>
+</html>
